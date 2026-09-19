@@ -1,0 +1,36 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Secrets
+.env
+*.env
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# Data - raw corpus & vector store
+data/raw_docs/
+data/vector_store/
+*.sqlite3
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Models
+*.bin
+*.pt
+*.onnx
