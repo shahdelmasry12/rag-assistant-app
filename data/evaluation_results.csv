@@ -1,0 +1,44 @@
+question,retrieved_sources,answer,correct
+What is the attention mechanism in transformers?,vision_transformer.pdf p.9; attention_is_all_you_need.pdf p.5; vision_transformer.pdf p.8; attention_is_all_you_need.pdf p.3,"The attention mechanism in transformers is multi-head attention, which is used in three different ways: 
+
+1. In ""encoder-decoder attention"" layers, the queries come from the previous decoder layer, and the memory keys and values come from the output of the encoder. 
+2. The encoder contains self-attention layers.
+
+Sources: [attention_is_all_you_need.pdf, p.3] [vision_transformer.pdf, p.8]",True
+What dataset was used to pretrain BERT?,bert.pdf p.8; sentence_bert.pdf p.2; bert.pdf p.14; bert.pdf p.3,"The dataset used to pretrain BERT is not explicitly stated in the provided documents. However, it is mentioned that BERT is trained on the ""BooksCorpus"" (800M words) and the same pretraining data, fine-tuning scheme, and hyperparameters are used as BERTBASE, which is trained on the ""BERT"" dataset, but no specific information about the ""BERT"" dataset is provided.
+
+Sources: [bert.pdf, p.14], [bert.pdf, p.3]",True
+What problem does batch normalization solve?,batch_normalization.pdf p.2; batch_normalization.pdf p.8; batch_normalization.pdf p.5; batch_normalization.pdf p.5,"Batch Normalization solves the problem of internal covariate shift, which can lead to issues such as exploding or vanishing gradients, and getting stuck in poor local minima. It accomplishes this by normalizing the inputs of each layer, which helps to reduce the dependence of gradients on the scale of the parameters or their initial values. This allows for the use of higher learning rates without the risk of divergence, and also regularizes the model and reduces the need for Dropout.
+
+Sources: [batch_normalization.pdf, p.2], [batch_normalization.pdf, p.5]",True
+What is the main idea behind ResNet's skip connections?,resnet.pdf p.8; resnet.pdf p.5; resnet.pdf p.6; resnet.pdf p.7,"The main idea behind ResNet's skip connections is that they allow the model to modify the signal less as the number of layers increases, due to the reduced response strength of the residual functions. This is in contrast to plain nets, where the signal is modified more significantly with each additional layer.
+
+Sources: [resnet.pdf, p.8]",True
+How does a GAN's generator and discriminator interact during training?,gan.pdf p.3; gan.pdf p.6; gan.pdf p.7; gan.pdf p.1,"The generator network G and the discriminator network D interact during training by updating each other's parameters. The generator G tries to produce samples that are indistinguishable from real samples, while the discriminator D tries to correctly classify samples as real or fake. The generator G is updated by maximizing the probability of the discriminator D making a mistake, while the discriminator D is updated by minimizing the probability of the generator G producing samples that are indistinguishable from real samples.
+
+Sources: [gan.pdf, p.1], [gan.pdf, p.6]",True
+What optimizer is proposed in the Adam paper and how does it work?,adam_optimizer.pdf p.1; adam_optimizer.pdf p.1; adam_optimizer.pdf p.5; adam_optimizer.pdf p.1,"The optimizer proposed in the Adam paper is Adam, which is a stochastic gradient descent optimizer. Adam works by adapting the learning rate for each parameter based on the magnitude of the gradient. The learning rate for each parameter is computed as the square root of the average of the squared magnitude of the gradient of the parameter with respect to time, scaled by a hyperparameter (epsilon) that controls the influence of moving averages on the learning rate.
+
+The Adam optimizer uses two key components: the first-order moment estimator (m1) and the second-order moment estimator (m2) to compute the learning rate for each parameter. The m1 and m2 values are computed over a window of t steps, and the learning rate is updated every step using the Adam update rule.
+
+The Adam optimizer also uses a momentum term to control the step size of the gradient descent update. The momentum term is based on the second-order moment estimator, which captures the curvature of the loss function.
+
+Sources: [adam_optimizer.pdf, p.1], [adam_optimizer.pdf, p.5]",True
+What is the core idea of the Vision Transformer (ViT)?,vision_transformer.pdf p.8; vision_transformer.pdf p.7; clip.pdf p.5; vision_transformer.pdf p.5,"The core idea of the Vision Transformer (ViT) is to process image data by linearly projecting flattened patches into a lower-dimensional space, and then analyzing its internal representations to understand how the Vision Transformer processes image data.
+
+Sources: [vision_transformer.pdf, p.1], [vision_transformer.pdf, p.7]",True
+What does LoRA fine-tune in a large language model?,lora.pdf p.4; lora.pdf p.1; lora.pdf p.12; lora.pdf p.4,"LoRA fine-tunes a subset of the pre-trained parameters, specifically the parameters associated with the matrix multiplication operations, rather than all the pre-trained parameters. This is in contrast to full fine-tuning.
+
+Sources: [lora.pdf, p.4], [lora.pdf, p.1]",True
+What is the purpose of the U-Net architecture's contracting and expanding paths?,unet.pdf p.3; unet.pdf p.2; unet.pdf p.2; resnet.pdf p.4,"The contracting path in the U-Net architecture is used to decrease the spatial dimensions of the input image, allowing for the reduction of the number of parameters and computations required. The expanding path, on the other hand, is used to increase the spatial dimensions of the output, allowing for the localization of the segmentation map.
+
+Sources: [unet.pdf, p.3], [unet.pdf, p.2]",True
+What is chain-of-thought prompting?,chain_of_thought.pdf p.3; chain_of_thought.pdf p.6; chain_of_thought.pdf p.3; chain_of_thought.pdf p.5,"Chain-of-thought prompting is an approach for facilitating reasoning in language models, which involves providing a chain of thought as a prompt to help the model break down complex problems into intermediate steps and arrive at a solution.
+
+Sources: [chain_of_thought.pdf, p.3], [chain_of_thought.pdf, p.6]",True
+What is the capital of France?,gpt3.pdf p.56; gpt3.pdf p.56; word2vec.pdf p.9; seq2seq.pdf p.4,"I don't have enough information in the provided documents to answer this.
+
+Sources: [gpt3.pdf, p.56], [word2vec.pdf, p.9], [seq2seq.pdf, p.4]",True
+Who won the FIFA World Cup in 2018?,gpt3.pdf p.63; xgboost.pdf p.1; xgboost.pdf p.1; gpt3.pdf p.45,"I don't have enough information in the provided documents to answer this.
+
+Sources: [gpt3.pdf, p.63], [xgboost.pdf, p.1]",True
