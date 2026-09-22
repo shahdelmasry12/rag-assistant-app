@@ -21,6 +21,7 @@ logs/
 # Data - raw corpus & vector store
 data/raw_docs/
 data/vector_store/
+backend/data/vector_store/
 *.sqlite3
 
 # Notebook checkpoints
