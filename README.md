@@ -23,7 +23,7 @@ ollama pull llama3.2:3b
 git clone https://github.com/<your-username>/rag-assistant-app.git
 cd rag-assistant-app
 python -m venv .venv
-.venv\\Scripts\\activate
+.venv\Scripts\activate
 pip install -r backend/requirements.txt
 pip install -r frontend/requirements.txt
 ```
@@ -73,8 +73,8 @@ Then open **http://localhost:8501** 🎉
 ### `POST /query`
 
 ```bash
-curl -X POST http://localhost:8000/query \\
-  -H "Content-Type: application/json" \\
+curl -X POST http://localhost:8000/query \
+  -H "Content-Type: application/json" \
   -d '{"question": "What is the attention mechanism in transformers?"}'
 ```
 
@@ -101,7 +101,7 @@ curl -X POST http://localhost:8000/query \\
   <img src="https://img.shields.io/badge/Accuracy-12%2F12%20(100%25)-brightgreen?style=for-the-badge" />
 </p>
 
-Every in-scope question was answered correctly with grounded citations. Both out-of-scope questions (e.g. *\"What is the capital of France?\"*) were **correctly refused** instead of being answered from the model's own general knowledge — confirming the grounding works as intended.
+Every in-scope question was answered correctly with grounded citations. Both out-of-scope questions (e.g. *"What is the capital of France?"*) were **correctly refused** instead of being answered from the model's own general knowledge — confirming the grounding works as intended.
 
 ## 🖼️ Screenshots
 
