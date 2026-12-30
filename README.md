@@ -1,70 +1,126 @@
-# AI/ML Research Assistant – RAG Application
 
-A research assistant application that answers questions about foundational Artificial Intelligence and Machine Learning papers using Retrieval-Augmented Generation (RAG).
+## 📚 Domain & Data
 
-## Overview
+**22 foundational AI/ML research papers** collected from arXiv, spanning core architectures and techniques:
 
-The project provides a workflow for retrieving relevant passages from a curated collection of 22 AI/ML research papers and generating answers grounded in the retrieved context. It includes a backend API, a Streamlit frontend, paper-download utilities, and notebooks for the retrieval pipeline.
+> Attention Is All You Need · BERT · ResNet · GANs · Adam · Batch Normalization · Word2Vec · YOLOv1 · Vision Transformer · LoRA · RAG · GPT-3 · U-Net · Seq2Seq · VAE · CLIP · DistilBERT · Sentence-BERT · Chain-of-Thought · Dense Passage Retrieval · XGBoost · LLaMA 2
 
-## Features
+All papers are LaTeX-generated PDFs, so text extraction is clean with **no OCR required** — verified manually before processing.
 
-- Retrieval over a curated AI/ML research-paper collection.
-- Semantic search using sentence-transformer embeddings and a ChromaDB vector store.
-- LLM-generated answers with supporting paper references.
-- Backend API with query and health endpoints.
-- Streamlit user interface.
-- Evaluation of in-scope and out-of-scope questions.
+## 🚀 Setup
 
-## Repository Structure
-
-- `backend/` – API and retrieval backend.
-- `frontend/` – Streamlit user interface.
-- `data/` – project data and evaluation assets.
-- `docs/` – documentation and screenshots.
-- `notebooks/` – RAG pipeline experiments.
-- `download_papers.py` – utility for collecting the research papers.
-
-## Requirements
-
-- Python 3.10+
-- Ollama and the model configured by the project (the documented default is `llama3.2:3b`).
-
-## Setup
+### 1. Prerequisites
 
 ```bash
-git clone https://github.com/shahdelmasry12/rag-assistant-app.git
-cd rag-assistant-app
-python -m venv .venv
+python --version   # 3.10+
+ollama --version
+ollama pull llama3.2:3b
 ```
 
-Activate the virtual environment, then install the backend and frontend requirements:
+### 2. Clone & install
 
 ```bash
+git clone https://github.com/<your-username>/rag-assistant-app.git
+cd rag-assistant-app
+python -m venv .venv
+.venv\\Scripts\\activate
 pip install -r backend/requirements.txt
 pip install -r frontend/requirements.txt
 ```
 
-Create the environment files from the provided examples (`.env.example`) in the backend and frontend folders, then configure values as needed. Do not commit API keys or other secrets.
+### 3. Rebuild the corpus & vector store
 
-## Run
+*(or skip this — the persisted vector store already ships in `backend/data/vector_store`)*
 
-Start the backend:
+```bash
+python download_papers.py
+jupyter notebook notebooks/rag_pipeline.ipynb   # Kernel → Restart & Run All
+```
+
+### 4. Run the backend
 
 ```bash
 cd backend
+copy .env.example .env
 uvicorn app.main:app --reload
 ```
 
-In a separate terminal, start the frontend:
+Wait for `Startup complete. Ready to serve requests.` — this loads the embedding model and vector store once at startup.
+
+### 5. Run the frontend
 
 ```bash
 cd frontend
+copy .env.example .env
 streamlit run app.py
 ```
 
-Open the local Streamlit URL printed in the terminal (commonly `http://localhost:8501`).
+Then open **http://localhost:8501** 🎉
 
-For corpus rebuilding and evaluation details, see the notebooks and project documentation in this repository.
+## ⚙️ Environment Variables
+
+| Variable | Location | Description | Default |
+|---|---|---|---|
+| `EMBEDDING_MODEL` | `backend/.env` | Sentence-transformers model name | `all-MiniLM-L6-v2` |
+| `LLM_MODEL` | `backend/.env` | Ollama model tag | `llama3.2:3b` |
+| `VECTOR_STORE_PATH` | `backend/.env` | Path to persisted ChromaDB | `data/vector_store` |
+| `TOP_K` | `backend/.env` | Chunks retrieved per query | `4` |
+| `CORS_ORIGINS` | `backend/.env` | Allowed frontend origin | `http://localhost:8501` |
+| `API_BASE_URL` | `frontend/.env` | Backend URL used by the UI | `http://localhost:8000` |
+
+## 🔌 API Reference
+
+### `POST /query`
+
+```bash
+curl -X POST http://localhost:8000/query \\
+  -H "Content-Type: application/json" \\
+  -d '{"question": "What is the attention mechanism in transformers?"}'
+```
+
+**Response:**
+
+```json
+{
+  "answer": "The attention mechanism in transformers is multi-head attention...",
+  "sources": ["attention_is_all_you_need.pdf (p.5)", "vision_transformer.pdf (p.9)"]
+}
+```
+
+### `GET /health`
+
+```json
+{ "status": "ok" }
+```
+
+## 📊 Evaluation Results
+
+12 test questions (10 in-scope + 2 deliberately out-of-scope) were run against the pipeline — full detail in `data/evaluation_results.csv` and Section 2.6 of the notebook.
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Accuracy-12%2F12%20(100%25)-brightgreen?style=for-the-badge" />
+</p>
+
+Every in-scope question was answered correctly with grounded citations. Both out-of-scope questions (e.g. *\"What is the capital of France?\"*) were **correctly refused** instead of being answered from the model's own general knowledge — confirming the grounding works as intended.
+
+## 🖼️ Screenshots
+
+| Home | Grounded Answer |
+|---|---|
+| ![Home page](docs/screenshots/demo1.png) | ![Grounded answer with sources](docs/screenshots/demo2.png) |
+
+| Swagger — Endpoint | Swagger — Response |
+|---|---|
+| ![Swagger API docs](docs/screenshots/demo3.png) | ![Swagger API docs with answer](docs/screenshots/demo4.png) |
+
+## ✅ Engineering Notes
+
+- `.env` files, raw PDFs, and the large vector store are excluded via `.gitignore`
+- Frontend never hard-codes `localhost` — reads `API_BASE_URL` from an environment variable
+- The vector store and embedding model load **once** at FastAPI startup (`lifespan`), not on every request
+- The prompt explicitly instructs the LLM to refuse rather than answer when context is insufficient
+- Backend covered by `pytest` (happy path + invalid-input 422 case)
 
 ---
-Built as an AI & Machine Learning Level 2 training project.
+
+<p align="center">Built as part of a Level 2 Summer Training graduation project.</p>
